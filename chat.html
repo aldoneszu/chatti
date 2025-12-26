@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دردشة آمنة | خاصة</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-shield-alt"></i> دردشة آمنة</h2>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <div class="user-role" id="userRole"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-key"></i> مفتاح الدردشة</h3>
+                <div class="chat-key-container">
+                    <code id="chatKeyDisplay"></code>
+                    <button class="btn-icon" id="copyChatKey" title="نسخ للحافظة">
+                        <i class="far fa-copy"></i>
+                    </button>
+                    <button class="btn-icon" id="regenerateChatKey" title="إنشاء مفتاح جديد">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                <p class="help-text">شارك هذا المفتاح لبدء محادثات خاصة</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-user-friends"></i> بدء دردشة</h3>
+                <div class="input-group">
+                    <input type="text" id="partnerChatKey" 
+                           placeholder="أدخل مفتاح الدردشة للطرف الآخر" 
+                           pattern="[A-Za-z0-9]{20}"
+                           title="يجب أن يكون 20 حرفًا أبجديًا رقميًا">
+                    <button class="btn-small" id="startChat">
+                        <i class="fas fa-comments"></i> اتصال
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-comments"></i> الدردشات النشطة</h3>
+                <div id="activeChatsList" class="chats-list"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-secondary" id="goToAdmin">
+                    <i class="fas fa-cogs"></i> لوحة التحكم
+                </button>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+
+        <!-- منطقة الدردشة الرئيسية -->
+        <div class="main-chat">
+            <div class="chat-header">
+                <div class="chat-partner-info">
+                    <i class="fas fa-user-secret"></i>
+                    <span id="currentPartner">لم يتم اختيار دردشة</span>
+                </div>
+                <div class="chat-actions">
+                    <button class="btn-icon" id="encryptToggle" title="تفعيل/تعطيل التشفير">
+                        <i class="fas fa-lock"></i>
+                    </button>
+                    <button class="btn-icon" id="clearChat" title="مسح الدردشة">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="empty-state">
+                    <i class="fas fa-comment-slash"></i>
+                    <h3>لم يتم اختيار دردشة</h3>
+                    <p>أدخل مفتاح دردشة أو انتظر اتصال شخص ما بمفتاحك</p>
+                </div>
+            </div>
+
+            <div class="message-input-area">
+                <div class="input-group">
+                    <input type="text" id="messageInput" 
+                           placeholder="اكتب رسالتك..."
+                           disabled>
+                    <button class="btn-primary" id="sendMessage" disabled>
+                        <i class="fas fa-paper-plane"></i> إرسال
+                    </button>
+                </div>
+                <div class="encryption-status" id="encryptionStatus">
+                    <i class="fas fa-lock"></i> التشفير من طرف إلى طرف مفعل
+                </div>
+            </div>
+        </div>
+
+        <!-- مؤشر الحالة -->
+        <div class="status-indicator" id="connectionStatus">
+            <i class="fas fa-circle"></i> جاري الاتصال...
+        </div>
+    </div>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/chat.js"></script>
+</body>
+</html>
